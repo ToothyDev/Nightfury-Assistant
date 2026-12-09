@@ -39,10 +39,8 @@ class UserCommands(discord.Cog, name="user_commands"):
         user = await self.bot.fetch_user(member.id)  # Banner and color are only available via fetch
         banner_components = []
 
-        if not hasattr(member, "display_banner"):  # Doesn't exist on User objects
-            display_banner = member.banner
-        else:
-            display_banner = member.display_banner
+        # Doesn't exist on User objects
+        display_banner = member.banner if not hasattr(member, "display_banner") else member.display_banner
 
         if display_banner is None and user.banner is None:
             await ctx.respond("Member has no banner(s) set!", ephemeral=True)
